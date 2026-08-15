@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "耳译字幕",
+  "version": "0.1.0",
+  "description": "实时把网页视频中的日语或英语翻译成中文字幕。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://dashscope.aliyuncs.com/*",
+    "https://*.maas.aliyuncs.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/serviceWorker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "options_page": "src/options/index.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.openai.com https://dashscope.aliyuncs.com https://*.maas.aliyuncs.com"
+  }
+}
